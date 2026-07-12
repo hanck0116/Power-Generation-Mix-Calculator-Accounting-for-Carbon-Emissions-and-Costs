@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>탄소배출량과 비용을 고려한 전원 조합 계산기</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>탄소배출량과 비용을 고려한 전원 조합 계산기</h1>
+    <p class="subtitle">전원 구성에 따른 탄소배출량과 그린 프리미엄 비교</p>
+    <p>한국의 전력 생산 방식을 단순화하여 발전원 비율에 따른 탄소배출량과 발전비용을 비교하는 교육용 시뮬레이션입니다.</p>
+    <p class="notice">현재 입력된 값은 시뮬레이션 작동 확인을 위한 예시값입니다. 최종 탐구에서는 공공기관의 기준 연도와 자료를 확인하여 수정해야 합니다.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>전체 조건 입력</h2>
+      <div class="input-grid">
+        <label>전체 발전량(kWh)<input id="totalEnergy" type="number" min="1" step="1" value="100000"></label>
+        <label>목표 탄소 감축률(%)<input id="targetReduction" type="number" min="0" max="100" step="1" value="20"></label>
+        <label>전원 조합 탐색 간격(%)
+          <select id="searchStep">
+            <option value="1">1</option><option value="2">2</option><option value="5" selected>5</option><option value="10">10</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>발전원별 입력</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>발전원</th><th>현재 비율(%)</th><th>사용자 설정 비율(%)</th><th>탄소배출계수(gCO2eq/kWh)</th><th>발전비용(원/kWh)</th><th>최소 비율(%)</th><th>최대 비율(%)</th><th>자료 출처</th></tr></thead>
+          <tbody id="powerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="button-row">
+      <button id="calculateButton">계산하기</button>
+      <button id="optimalButton">최적 조합 찾기</button>
+      <button id="resetButton" class="secondary">초기화</button>
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <section class="result-grid">
+      <article class="card"><h2>기준 조합 결과</h2><div id="baselineResult"></div></article>
+      <article class="card"><h2>사용자 조합 결과</h2><div id="customResult"></div></article>
+      <article class="card"><h2>최적 조합 결과</h2><div id="optimalResult"></div></article>
+    </section>
+
+    <section class="card">
+      <h2>그래프</h2>
+      <div class="chart-grid">
+        <div><h3>탄소배출량 비교</h3><div id="emissionChart" class="bar-chart"></div></div>
+        <div><h3>평균 발전비용 비교</h3><div id="costChart" class="bar-chart"></div></div>
+        <div><h3>최적 전원 조합 비율</h3><div id="mixPie" class="pie-chart"></div><div id="mixLegend" class="legend"></div></div>
+      </div>
+    </section>
+
+    <section class="card info">
+      <h2>계산 방법</h2>
+      <p>발전량은 전체 발전량에 발전 비율을 곱해 구합니다. 탄소배출량은 발전량과 탄소배출계수를 곱한 뒤 kgCO2eq로 바꾸어 표시합니다. 발전비용은 발전량과 원/kWh 비용을 곱해 구합니다.</p>
+      <h2>자료 출처</h2>
+      <ul><li>전력거래소 전력통계정보시스템: https://epsis.kpx.or.kr/</li><li>온실가스종합정보센터: https://www.gir.go.kr/home/main.do</li><li>에너지경제연구원 국가에너지통계종합정보시스템: https://kesis.keei.re.kr/</li></ul>
+      <h2>프로그램의 한계</h2>
+      <p>예시값을 사용하는 단순 모델이므로 실제 전력계통의 시간대별 수요, 송전 비용, 예비전력, 에너지저장장치 비용을 반영하지 않습니다.</p>
+    </section>
+  </main>
+
+  <footer>30622 한채겸<br>환경공학 진로 심화탐구</footer>
+  <script src="./data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
