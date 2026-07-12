@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, 'Noto Sans KR', sans-serif; color: #1f2933; background: #f4f8f8; line-height: 1.6; }
+.page-header { padding: 36px 20px; text-align: center; background: #0f4c5c; color: white; }
+h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h2 { margin-top: 0; color: #0f4c5c; } h3 { margin-bottom: 10px; }
+.subtitle { font-size: 1.2rem; font-weight: 700; }
+.notice { max-width: 900px; margin: 18px auto 0; padding: 12px; background: #e8f5f2; color: #123; border-radius: 10px; }
+.container { width: min(1180px, calc(100% - 28px)); margin: 24px auto; }
+.card { background: white; border-radius: 14px; padding: 20px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+.input-grid, .result-grid, .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+label { display: grid; gap: 6px; font-weight: 700; }
+input, select { width: 100%; padding: 9px; border: 1px solid #b8c4c8; border-radius: 8px; font-size: 1rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 980px; }
+th, td { border: 1px solid #d6e0e2; padding: 9px; text-align: center; vertical-align: middle; }
+th { background: #e5f0f1; color: #0f4c5c; }
+.source-input { min-width: 220px; }
+.button-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
+button { border: 0; border-radius: 10px; padding: 12px 18px; background: #0f4c5c; color: white; font-weight: 700; cursor: pointer; font-size: 1rem; }
+button.secondary { background: #607d8b; }
+.message { min-height: 28px; font-weight: 700; color: #b42318; }
+.big-number { font-size: 1.35rem; font-weight: 800; color: #0f4c5c; }
+.result-line { margin: 8px 0; }
+.bar-row { margin: 12px 0; }
+.bar-label { display: flex; justify-content: space-between; gap: 10px; }
+.bar-track { height: 26px; background: #e7eef0; border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; min-width: 2px; background: #0f7c80; }
+.bar-fill.custom { background: #2f80ed; }
+.pie-chart { width: 190px; height: 190px; margin: 10px auto; border-radius: 50%; background: #e7eef0; border: 1px solid #d6e0e2; }
+.legend { display: grid; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: 8px; }
+.color-box { width: 14px; height: 14px; border-radius: 3px; }
+.info ul { padding-left: 20px; }
+footer { padding: 24px; text-align: center; background: #143642; color: white; font-weight: 700; }
+@media (max-width: 640px) { .card { padding: 16px; } .button-row button { width: 100%; } }
